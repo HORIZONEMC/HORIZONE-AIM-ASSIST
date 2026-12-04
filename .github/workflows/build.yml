@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q "horizon-aim-assist (1).zip"
+      - run: sed -i 's/fabric.api.client.event.player.ClientPreAttackCallback/fabric.api.event.client.player.ClientPreAttackCallback/' horizon-aim-assist/src/main/java/dev/horizon/aimassist/HorizonAimAssist.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
