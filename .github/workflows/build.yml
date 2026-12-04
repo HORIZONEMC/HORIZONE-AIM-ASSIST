@@ -8,14 +8,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q "horizon-aim-assist (1).zip"
-      - run: sed -i 's/fabric.api.client.event.player.ClientPreAttackCallback/fabric.api.event.client.player.ClientPreAttackCallback/' horizon-aim-assist/src/main/java/dev/horizon/aimassist/HorizonAimAssist.java
+      - name: Target 1.21.11
+        working-directory: horizon-aim-assist
+        run: |
+          sed -i 's/fabric.api.client.event.player.ClientPreAttackCallback/fabric.api.event.client.player.ClientPreAttackCallback/' src/main/java/dev/horizon/aimassist/HorizonAimAssist.java
+          sed -i "s/1.10-SNAPSHOT/1.14-SNAPSHOT/" build.gradle
+          cat > gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx2G
+          minecraft_version=1.21.11
+          yarn_mappings=1.21.11+build.4
+          loader_version=0.18.4
+          fabric_version=0.141.1+1.21.11
+          mod_version=1.0.0
+          EOF
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.12
+          gradle-version: 9.2.1
       - run: gradle build
         working-directory: horizon-aim-assist
       - uses: actions/upload-artifact@v4
