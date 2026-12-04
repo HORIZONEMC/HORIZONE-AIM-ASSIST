@@ -12,6 +12,7 @@ jobs:
         working-directory: horizon-aim-assist
         run: |
           sed -i 's/fabric.api.client.event.player.ClientPreAttackCallback/fabric.api.event.client.player.ClientPreAttackCallback/' src/main/java/dev/horizon/aimassist/HorizonAimAssist.java
+          sed -i 's/e\.getPos()\.add(0, e\.getHeight() \* 0\.75, 0)/new Vec3d(e.getX(), e.getY() + e.getHeight() * 0.75, e.getZ())/' src/main/java/dev/horizon/aimassist/Targeting.java
           sed -i "s/1.10-SNAPSHOT/1.14-SNAPSHOT/" build.gradle
           cat > gradle.properties <<'EOF'
           org.gradle.jvmargs=-Xmx2G
